@@ -247,7 +247,7 @@ variables() is
 
     let (a, b) = (10, "hello");  // tuple destructuring
     let (x, y) = Point(3, 7);   // positional deconstruct of a class
-    let _ = compute();           // discard placeholder
+    let (_, kept) = (0, "kept"); // _ discards one part of a destructure
 
     // null does not decide a type: the local becomes the optional of
     // whatever is assigned later
@@ -259,7 +259,7 @@ variables() is
     let n mut = 1;
     n = 2;
 
-    write_line("{i} {k} {counter} {result} {first} {second} {third} {a} {b} {x} {y} {n}");
+    write_line("{i} {k} {counter} {result} {first} {second} {third} {a} {b} {x} {y} {kept} {n}");
 si
 ```
 
