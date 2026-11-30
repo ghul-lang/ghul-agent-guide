@@ -1233,8 +1233,9 @@ si
 
 ```ghul
 // ghūl by example — 98: network connections and detached futures.
-// Net runs on .NET and native (llvm); on wasm every operation answers
-// Net.Error.UNSUPPORTED. Each operation gives a Future of a Result.
+// Net runs on .NET, native (llvm) and wasm under Node; in a browser every
+// operation answers Net.Error.UNSUPPORTED. Each operation gives a Future of
+// a Result.
 
 use default
 use Net
