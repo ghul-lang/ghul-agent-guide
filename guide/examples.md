@@ -1244,7 +1244,8 @@ use Ghul.Result
 echo(connection: Tcp.Connection) -> Concurrency.Future is
     use connection                      // closed however the function ends
 
-    // receive_line gives null once the peer stops sending
+    // receive_line gives null once the peer stops sending; a line longer than
+    // connection.max_line_length, 1 MiB unless set, answers Error.LINE_TOO_LONG
     while let line = await connection.receive_line()! do
         await connection.send_line(line)!
     od
