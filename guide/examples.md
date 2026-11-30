@@ -1228,3 +1228,54 @@ si
 
 // top-level statements can await too, and an entry can return a Future (see 10)
 ```
+
+## 98-network
+
+```ghul
+// ghūl by example — 98: network connections and detached futures.
+// Net runs on .NET and native (llvm); on wasm every operation answers
+// Net.Error.UNSUPPORTED. Each operation gives a Future of a Result.
+
+use default
+use Net
+use Ghul.Result
+
+echo(connection: Tcp.Connection) -> Concurrency.Future is
+    use connection                      // closed however the function ends
+
+    // receive_line gives null once the peer stops sending
+    while let line = await connection.receive_line()! do
+        await connection.send_line(line)!
+    od
+si
+
+// accepts until the listener closes: Error.CLOSED is the clean stop
+serve(listener: Tcp.Listener) -> Concurrency.Future is
+    do
+        let accepted = await listener.accept()
+
+        if let failed: Result.ERROR[Tcp.Connection, Error] = accepted then
+            if !(failed.error =~ Error.CLOSED) then
+                write_line("accept failed: {failed.error}")
+            fi
+
+            return
+        fi
+
+        // detach runs a future with nothing awaiting it, and reports its failure
+        // wrong: echo(accepted!) as a statement — a discarded task is a warning
+        Concurrency.detach(echo(accepted!))
+    od
+si
+
+// port 0: the system chooses, and listener.endpoint says which
+let listener = await Tcp.listen(Endpoint(Address.LOOPBACK, 0))!
+let serving = serve(listener)
+
+let client = use await Tcp.connect(listener.endpoint)!
+await client.send_line("hello")!
+write_line("{await client.receive_line()!}")
+
+listener.close()
+await serving
+```
