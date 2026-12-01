@@ -573,8 +573,8 @@ functions() is
     // |> threads the left value as the first argument; chains associate left
     let evens_total = [1, 2, 3, 4, 5] |> filter(x => x % 2 == 0) |> sum();
 
-    // ~> propagates absence: the call is skipped when the left value is absent
-    let r = 8 |> halve() ~> label() ?? "none";
+    // &|> propagates absence: the call is skipped when the left value is absent
+    let r = 8 |> halve() &|> label() ?? "none";
 
     // * as an argument partially applies the call: one parameter per *, and
     // the other arguments are evaluated once, here
@@ -1014,6 +1014,13 @@ unions() is
         write_line("ok {r!}");
     fi
 
+    // ?? gives the field or a fallback; ?. and &|> act on the field and stay
+    // a Result, carrying an ERROR along unchanged
+    let seven = r ?? 0;
+    let shown = r?.to_string();                   // Result[string, string]
+    let fourteen = r &|> twice();                 // Result[int, string]
+    write_line("{seven} {shown} {fourteen}");
+
     // enum members are UPPER_SNAKE_CASE through the type, ordered by value
     let s = Suit.HEARTS;
     let st = Status.NOT_FOUND;
@@ -1034,6 +1041,26 @@ parse(s: string) -> Result[int, ParseError] =>
     if s =~ "" then Result.ERROR(ParseError.EMPTY) else Result.OK(s.length) fi
 
 total(a: string, b: string) -> Result[int, ParseError] => Result.OK(parse(a)! + parse(b)!)
+
+twice(n: int) -> int => n * 2
+
+// ||> threads the error into a call, as &|> threads the value: the result is
+// wrapped in ERROR at the new error type
+union AppError: Ghul.Error is
+    BAD_INPUT(cause: ParseError);
+si
+
+to_app(e: ParseError) -> AppError => AppError.BAD_INPUT(e)
+
+checked(s: string) -> Result[int, AppError] => parse(s) &|> twice() ||> to_app()
+
+// ||> then ! converts the error and leaves in one step; nothing new is
+// built when parse succeeds
+checked_sum(a: string, b: string) -> Result[int, AppError] is
+    let x = parse(a) ||> to_app()!;
+    let y = parse(b) ||> to_app()!;
+    return Result.OK(x + y);
+si
 
 parse_later(s: string) -> Concurrency.Future[Result[int, ParseError]] => Concurrency.Future.from_result(parse(s))
 
