@@ -531,8 +531,8 @@ halve(n: int) -> int? => if n % 2 == 0 then n / 2 else null fi
 label(n: int) -> string => "n={n}"
 
 // in a file with no namespace block, a function may leave types out of its
-// signature: they are inferred from the file, and the function is private
-// to it. A return left out comes from an => expression, or from an is
+// signature: they are inferred from the file, and only that file can call
+// the function. A return left out comes from an => expression, or from an is
 // body's returns and its last statement; with every parameter typed, from
 // its returns only
 quarter(x: int) => x / 4                                // returns int
