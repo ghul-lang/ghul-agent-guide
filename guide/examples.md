@@ -1261,18 +1261,19 @@ si
 ```ghul
 // ghūl by example — 98: network connections and detached futures.
 // Net runs on .NET, native (llvm) and wasm under Node; in a browser every
-// operation answers Net.Error.UNSUPPORTED. Each operation gives a Future of
-// a Result.
+// operation answers IO.Error.UNSUPPORTED. Each operation gives a Future of
+// a Result; IO.Error is the one failure type of IO, Net and Process.
 
 use default
 use Net
 use Ghul.Result
+use IO.Error
 
 echo(connection: Tcp.Connection) -> Concurrency.Future is
     use connection                      // closed however the function ends
 
     // receive_line gives null once the peer stops sending; a line longer than
-    // connection.max_line_length, 1 MiB unless set, answers Error.LINE_TOO_LONG
+    // 1 MiB answers Error.LINE_TOO_LONG, and receive_line(n) sets another limit
     while let line = await connection.receive_line()! do
         await connection.send_line(line)!
     od
