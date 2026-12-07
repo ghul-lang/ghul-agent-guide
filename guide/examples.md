@@ -1145,6 +1145,37 @@ equality() is
 si
 ```
 
+## 92-linear-algebra
+
+```ghul
+// ghūl by example — 92: vectors and matrices.
+// use Ghul.LinearAlgebra (not in use default) gives T[] and T[,] arithmetic
+// for any numeric T; every result is a new array.
+
+use default
+use Ghul.LinearAlgebra
+
+linear_algebra() is
+    let u = [1.0, 2.0, 3.0]
+    let a: int[,] = [[1, 2], [3, 4]]
+
+    // + - and * by a scalar; ⊙ element by element; ⋅ dot; ⊗ outer/Kronecker
+    let sum = u + u
+    let dot = u ⋅ u
+
+    // * of two matrices is the matrix product; a vector on the right is a column
+    let product = a * a.transpose
+    let column = a * [1, 1]
+    let cube = a ** 3
+
+    // identity takes its element type from the context; mismatched shapes throw
+    let i: double[,] = identity(2)
+    let x = solve(ARRAY_2([[4.0, 2.0], [2.0, 2.0]]), [8.0, 6.0])   // [1, 2]
+
+    write_line("{sum} {dot} {product} {column} {cube} {determinant(a)} {trace(a)} {i} {x}")
+si
+```
+
 ## 95-generics
 
 ```ghul
