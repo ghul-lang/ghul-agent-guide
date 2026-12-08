@@ -73,10 +73,14 @@ si
 trap_arrays() is
     // an ARRAY is read-only: it has no assigning indexer
     // wrong: let flags = [false, false, false]; flags[1] = true
-    // a LIST is the mutable one: build it with |> LIST(), or repeat(value, n) |> LIST()
+    // a LIST is mutable and can grow: build it with |> LIST(), or repeat(value, n) |> LIST()
     let flags = repeat(false, 3) |> LIST();
     flags[1] = true;
-    write_line("{flags[1]}");
+
+    // a VECTOR has a fixed length: its elements assign, but nothing adds one
+    let marks = repeat(false) |> VECTOR(3);
+    marks[2] = true;
+    write_line("{flags[1]} {marks[2]}");
 si
 
 // there is no main(): a program is its top-level statements, or an entry() function
@@ -712,6 +716,7 @@ collections() is
     let xs = LIST[int]([1, 2, 3]);
     let arr = [1, 2, 3] |> map(* * 2) |> ARRAY(); // array, built now
     let mut_list = [1, 2] |> LIST();              // LIST
+    let cells = repeat(0) |> VECTOR(9);           // VECTOR: fixed length, assignable
     let names_set = ["a", "b"] |> SET();          // SET
     let scores = [("alice", 1), ("bob", 2)] |> MAP();
     let lazy: int[] = from(1) |> take(5) |> list(); // a T[], filled as it is read
@@ -737,7 +742,7 @@ collections() is
     // lazy stages: map filter flat_map skip take cat index zip sort
     // terminals: reduce sum product count find find_map first only any
     //            all each join append_to list; the constructors ARRAY LIST
-    //            SET MAP build a collection now
+    //            VECTOR SET MAP build a collection now
     let evens = [1, 2, 3, 4] |> filter(x => x % 2 == 0);
     let doubled = [1, 2] |> map(x => x * 2);
     let total = [1, 2, 3, 4, 5] |> sum();
@@ -765,7 +770,7 @@ collections() is
     let n_all = all |> count();
     let n_squares = squares |> count();
 
-    write_line("{xs.count} {arr.count} {mut_list.count} {names_set.count} {lazy.count} {alice} {n_all} {total} {folded} {odd_count} {hit} {first_square} {joined} {blanks.count} {n_squares} {first}");
+    write_line("{xs.count} {arr.count} {mut_list.count} {cells.count} {names_set.count} {lazy.count} {alice} {n_all} {total} {folded} {odd_count} {hit} {first_square} {joined} {blanks.count} {n_squares} {first}");
 si
 ```
 
