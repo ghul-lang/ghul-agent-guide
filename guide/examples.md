@@ -1162,7 +1162,10 @@ use Ghul.LinearAlgebra
 
 linear_algebra() is
     let u = [1.0, 2.0, 3.0]
-    let a: int[,] = [[1, 2], [3, 4]]
+    // `;` inside the brackets ends a row: a matrix literal is a T[,] with no
+    // annotation; a nested literal is one only where a T[,] is expected
+    let a = [1, 2; 3, 4]
+    let b: int[,] = [[5, 6], [7, 8]]
 
     // + - and * by a scalar; ⊙ element by element; ⋅ dot; ⊗ outer/Kronecker
     let sum = u + u
@@ -1175,9 +1178,9 @@ linear_algebra() is
 
     // identity takes its element type from the context; mismatched shapes throw
     let i: double[,] = identity(2)
-    let x = solve(ARRAY_2([[4.0, 2.0], [2.0, 2.0]]), [8.0, 6.0])   // [1, 2]
+    let x = solve([4.0, 2.0; 2.0, 2.0], [8.0, 6.0])   // [1, 2]
 
-    write_line("{sum} {dot} {product} {column} {cube} {determinant(a)} {trace(a)} {i} {x}")
+    write_line("{sum} {dot} {product} {column} {cube} {a + b} {determinant(a)} {trace(a)} {i} {x}")
 si
 ```
 
