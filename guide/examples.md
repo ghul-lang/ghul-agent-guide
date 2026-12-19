@@ -1166,6 +1166,8 @@ linear_algebra() is
     // annotation; a nested literal is one only where a T[,] is expected
     let a = [1, 2; 3, 4]
     let b: int[,] = [[5, 6], [7, 8]]
+    // a run of `;` ends a part of higher rank: `;;` a plane, so this is int[,,]
+    let planes = [1, 2; 3, 4;; 5, 6; 7, 8]
 
     // + - and * by a scalar; ⊙ element by element; ⋅ dot; ⊗ outer/Kronecker
     let sum = u + u
@@ -1180,7 +1182,7 @@ linear_algebra() is
     let i: double[,] = identity(2)
     let x = solve([4.0, 2.0; 2.0, 2.0], [8.0, 6.0])   // [1, 2]
 
-    write_line("{sum} {dot} {product} {column} {cube} {a + b} {determinant(a)} {trace(a)} {i} {x}")
+    write_line("{sum} {dot} {product} {column} {cube} {a + b} {determinant(a)} {trace(a)} {i} {x} {planes[1, 0, 1]}")
 si
 ```
 
