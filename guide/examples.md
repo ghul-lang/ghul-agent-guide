@@ -1301,7 +1301,7 @@ si
 
 ```ghul
 // ghūl by example — 98: network connections and detached futures.
-// Net runs on .NET, native (llvm) and wasm under Node; in a browser every
+// Net runs on .NET, native and wasm under Node; in a browser every
 // operation answers IO.Error.UNSUPPORTED. Each operation gives a Future of
 // a Result; IO.Error is the one failure type of IO, Net and Process.
 
