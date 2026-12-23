@@ -13,7 +13,7 @@ curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh 
 ```
 
 `ghul` fetches the compiler itself the first time a build needs it. The wasm
-target runs under Node.js and the llvm target links with ghul-llvm.
+target runs under Node.js and the native target links with ghul-llvm.
 `ghul install node` and `ghul install llvm` bring those in if the machine
 doesn't have them.
 

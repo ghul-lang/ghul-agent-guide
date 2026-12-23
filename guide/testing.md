@@ -70,7 +70,7 @@ dotnet test analysis-tests
 ./build/bootstrap.sh                                  # the self-hosting check
 ```
 
-A change to the llvm target also runs its tests, which need the `ghul-llvm`
+A change to the native target also runs its tests, which need the `ghul-llvm`
 tool on the `PATH` (`ghul install llvm`):
 
 ```sh
