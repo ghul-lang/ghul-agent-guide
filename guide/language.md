@@ -32,10 +32,12 @@ The examples show each of these in code; this is the short list.
 - **`==` is identity.** On strings it compares references, so text read at run
   time is never `==` a literal; compare text with `=~`. `==` on a struct is a
   compile error.
-- **Scalars widen in arithmetic and ordering only.** `int`, `long`, `single`
-  and `double` operands widen to meet, so `1.0 + 1` is `2.0`. Assignment,
-  `decimal` and `==` never widen: `let x: long = n` is an error, and
-  `long(n)` is the conversion.
+- **Numbers widen, but never narrow.** An `int` becomes a `long`, `single` or
+  `double` in arithmetic, in a call's argument, in a variable with a type, and
+  where the arms of an `if` or `case` meet: `1.0 + 1` is `2.0`, and
+  `let x: long = n` compiles for an `int` `n`. The other way needs a
+  conversion, such as `int(x)`. `decimal` and `==` never widen: write
+  `1.0m + decimal(1)` and `double(1) == 1.0`.
 - **Inside an interpolation you are in expression context**, so a nested string
   is written plainly: `"{f("x")}"`, never `"{f(\"x\")}"`.
 - **`new` is not part of the language.** Construct by calling the type:
