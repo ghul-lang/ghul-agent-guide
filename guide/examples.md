@@ -1294,6 +1294,26 @@ compute_async() -> Concurrency.Future[int] is
     return b;                           // a bare T return is wrapped for you
 si
 
+// cancelling makes each wait in the code throw, so its finally clauses run
+slow_async() -> Concurrency.Future[int] is
+    await Concurrency.sleep(5000);
+    return 1;
+si
+
+cancelling() -> Concurrency.Future is
+    // a time limit in ms: a Result, whose error is a Concurrency.TimedOut, or
+    // IO.Error.TIME_LIMIT if the body gives a Result with an IO.Error already
+    let limited = await Concurrency.timeout(10, () => slow_async());
+
+    // a scope is cancelled from outside, from any thread
+    let scope = Concurrency.Scope();
+    let running = scope.run(() => slow_async());
+    scope.cancel();
+    let cancelled = await running;
+
+    write_line("{limited?} {cancelled?}");          // false false
+si
+
 // top-level statements can await too, and an entry can return a Future (see 10)
 ```
 
