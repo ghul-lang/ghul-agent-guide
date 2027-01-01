@@ -418,6 +418,11 @@ while_let(a: object?) is
         write_line("{s}");
         break;
     od
+
+    // read_line, from use default, gives null at the end of the input
+    while let line = read_line() do
+        write_line("read {line}");
+    od
 si
 
 case_shapes(s: Shape) -> string =>
